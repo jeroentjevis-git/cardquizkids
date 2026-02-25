@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Quiz Kids</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="start-screen" class="screen active" aria-labelledby="start-title">
+        <h1 id="start-title">Wat wil je vandaag leren?</h1>
+        <div class="start-options">
+          <button id="start-birds" class="start-card" type="button" aria-label="Start vogels quiz">
+            <div class="start-card-image-wrap">
+              <img
+                class="start-card-image"
+                src="Birds/Bird_010_Blue_Tit.jpg"
+                alt="Pimpelmees"
+                loading="eager"
+              />
+            </div>
+            <div class="start-card-name">Vogels</div>
+          </button>
+
+          <button
+            class="start-card unavailable"
+            type="button"
+            aria-label="Safari quiz binnenkort beschikbaar"
+            disabled
+          >
+            <div class="start-card-image-wrap">
+              <img class="start-card-image" src="Wild/tiger.jpg" alt="Tijger" loading="eager" />
+            </div>
+            <div class="start-card-name">Safari</div>
+            <div class="start-card-soon">Binnenkort</div>
+          </button>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen" aria-live="polite">
+        <header class="quiz-header">
+          <h2 id="question">Waar is de vogel?</h2>
+          <p id="status" class="status"></p>
+        </header>
+        <div id="cards" class="cards" role="list"></div>
+      </section>
+    </main>
+
+    <template id="card-template">
+      <button class="bird-card" type="button" role="listitem">
+        <div class="bird-image-wrap">
+          <img class="bird-image" alt="" loading="lazy" />
+        </div>
+        <div class="bird-name"></div>
+        <div class="card-footer">
+          <span class="sound-icon" aria-hidden="true">🔊</span>
+        </div>
+      </button>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

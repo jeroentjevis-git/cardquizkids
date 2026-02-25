@@ -1,0 +1,361 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("UI_Assets/Playfair_Display/static/PlayfairDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("UI_Assets/Playfair_Display/static/PlayfairDisplay-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("UI_Assets/Playfair_Display/static/PlayfairDisplay-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-1: #fff5cf;
+  --bg-2: #d8f1ff;
+  --ink: #562bad;
+  --title: #562bad;
+  --card-border: #562bad;
+  --card-inner: #eef7ff;
+  --card-face: #fff8e7;
+  --correct: #1f8a3a;
+  --wrong: #bf2f2f;
+  --card-border-width: 4px;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+*::before,
+*::after {
+  font-family: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+body {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--ink);
+  min-height: 100vh;
+  background:
+    url("UI_Assets/GeneralBackground.png") center center / cover no-repeat fixed,
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.75) 0%, transparent 42%),
+    radial-gradient(circle at 88% 78%, rgba(255, 221, 161, 0.45) 0%, transparent 46%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+}
+
+.app-shell {
+  width: min(1420px, 94vw);
+  margin: 0 auto;
+  padding: 32px 0 52px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+#start-screen {
+  text-align: center;
+  padding-top: 8vh;
+}
+
+#start-screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.start-options {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 360px));
+  gap: 34px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--title);
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+}
+
+.start-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--ink);
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: 24px;
+  background:
+    url("UI_Assets/CardBackground.png") center center / cover no-repeat,
+    linear-gradient(180deg, #f9f3de 0%, #f2e3b3 100%);
+  padding: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(20, 42, 70, 0.2);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  touch-action: manipulation;
+  position: relative;
+  overflow: hidden;
+}
+
+.start-card:hover,
+.start-card:focus-visible {
+  transform: translateY(-4px) rotate(-0.2deg);
+  box-shadow: 0 12px 18px rgba(20, 42, 70, 0.27);
+}
+
+.start-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 5px 12px rgba(20, 42, 70, 0.24);
+}
+
+.start-card:disabled {
+  opacity: 1;
+}
+
+.start-card-image-wrap {
+  width: 90%;
+  aspect-ratio: 1 / 1;
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-inner);
+  overflow: hidden;
+  margin: 5% auto 0;
+}
+
+.start-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.start-card-name {
+  margin-top: 5%;
+  margin-bottom: 5%;
+  color: var(--ink);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  text-align: center;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.start-card.unavailable {
+  cursor: not-allowed;
+}
+
+.start-card.unavailable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(130, 130, 130, 0.45);
+  z-index: 2;
+}
+
+.start-card.unavailable .start-card-image,
+.start-card.unavailable .start-card-name {
+  filter: grayscale(100%);
+}
+
+.start-card-soon {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 3;
+  color: #ffffff;
+  background: rgba(86, 43, 173, 0.92);
+  border: var(--card-border-width) solid #ffffff;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.quiz-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+}
+
+.status {
+  min-height: 2rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 800;
+  margin-top: 14px;
+}
+
+.status.correct {
+  color: var(--correct);
+}
+
+.status.wrong {
+  color: var(--wrong);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(280px, 1fr));
+  gap: 34px;
+}
+
+.bird-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--ink);
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: 24px;
+  background:
+    url("UI_Assets/CardBackground.png") center center / cover no-repeat,
+    linear-gradient(180deg, #f9f3de 0%, #f2e3b3 100%);
+  padding: 18px;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(20, 42, 70, 0.2);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  touch-action: manipulation;
+}
+
+.bird-card:hover,
+.bird-card:focus-visible {
+  transform: translateY(-4px) rotate(-0.2deg);
+  box-shadow: 0 12px 18px rgba(20, 42, 70, 0.27);
+}
+
+.bird-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.88;
+}
+
+.bird-card.correct {
+  outline: 5px solid rgba(31, 138, 58, 0.9);
+}
+
+.bird-card.wrong {
+  outline: 5px solid rgba(191, 47, 47, 0.8);
+}
+
+.bird-image-wrap {
+  width: 90%;
+  aspect-ratio: 1 / 1;
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-inner);
+  overflow: hidden;
+  margin: 5% auto 0;
+}
+
+.bird-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bird-name {
+  margin-top: 16px;
+  color: var(--ink);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  text-align: center;
+  font-weight: 900;
+  line-height: 1.2;
+  min-height: 2.4em;
+}
+
+.card-footer {
+  margin-top: auto;
+  align-self: flex-start;
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: 999px;
+  background: var(--card-face);
+  min-height: 0;
+  min-width: 0;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.7rem;
+  font-weight: 700;
+  margin-left: 4px;
+  margin-top: 18px;
+  padding: 0;
+}
+
+.sound-icon {
+  font-size: inherit;
+  line-height: 1;
+}
+
+@media (max-width: 1180px) {
+  .start-options {
+    grid-template-columns: repeat(2, minmax(240px, 340px));
+    gap: 24px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 930px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .start-options {
+    grid-template-columns: 1fr;
+    width: min(420px, 92vw);
+  }
+
+  .app-shell {
+    width: min(1200px, 94vw);
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .bird-card {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
